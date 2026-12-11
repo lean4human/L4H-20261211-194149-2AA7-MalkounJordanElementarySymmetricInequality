@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is admitted and the positive dimension range starts there. Singular matrices are admitted.",
+      "clause": "dimension-and-inputs",
+      "conclusion": "The source compares the resulting spectral statistics for every admissible input pair. The Lean statement retains that universal domain.",
+      "definitions": "The finite index type has the given dimension and indexes a square complex matrix. Mathlib positive semidefiniteness includes Hermitian symmetry.",
+      "dependencies": "Mathlib provides finite index types, complex matrices and the positive semidefinite predicate used to express the domain.",
+      "hypotheses": "Both matrices must be Hermitian positive semidefinite. Rank, invertibility and commutation are unrestricted.",
+      "nonvacuity": "Two zero matrices in dimension one satisfy both matrix assumptions and admit degree one.",
+      "quantifiers": "Every positive natural dimension and every pair of matrices over the complex numbers are universally quantified. Both matrices have the same finite type for rows and columns.",
+      "scope_and_credit": "Malkoun stipulates this domain in the first displayed question of MathOverflow post 512579.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonnegative comparisons permit vanishing quadratic form values and vectors in the kernel of either input.",
+      "clause": "quadratic-form-conditions",
+      "conclusion": "The two quadratic form conditions constrain the inputs to the spectral comparison.",
+      "definitions": "For a Hermitian matrix the quadratic form using a vector and its conjugate transpose is real. Its nonnegativity is the quadratic form condition in the Mathlib predicate.",
+      "dependencies": "Mathlib positive semidefiniteness supplies Hermitian symmetry and the quadratic form condition in the scoped complex order.",
+      "hypotheses": "Each input carries its own positive semidefiniteness witness. These witnesses also provide the Hermitian symmetry of the input matrices.",
+      "nonvacuity": "The zero matrices give zero quadratic forms for every vector, including in dimension one.",
+      "quantifiers": "Positive semidefiniteness of each matrix tests every complex vector with the specified matrix index set.",
+      "scope_and_credit": "The two positivity conditions come from the inputs to Malkoun’s first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Jordan sum may have negative eigenvalues. Repeated or zero eigenvalues occupy their own indices, including for singular inputs.",
+      "clause": "matrix-expressions-and-spectra",
+      "conclusion": "The spectrum of the sum of products is supplied to the left statistic and the spectrum of the sum of squares to the right statistic.",
+      "definitions": "The left matrix sums the products in both orders. The right matrix sums the squares. Each spectrum lists real eigenvalues with their algebraic multiplicities.",
+      "dependencies": "The target uses Mathlib conjugate transpose identities, Hermitian powers and sums, and indexed Hermitian eigenvalues. The characteristic polynomial roots identity accounts for multiplicities.",
+      "hypotheses": "The input Hermitian conditions give Hermiticity of the sum of products by conjugate transposition and of the sum of squares by Hermitian powers and addition.",
+      "nonvacuity": "Equal inputs such as two dimension one zero matrices give identical Hermitian matrices and well-defined real spectra.",
+      "quantifiers": "For every admissible input pair the statement uses its two associated Hermitian matrices and compares their spectra at every allowed degree.",
+      "scope_and_credit": "Malkoun states both matrix expressions and the multiplicity convention in the first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one and degree equal to the dimension are retained. They coincide in dimension one.",
+      "clause": "degree-range",
+      "conclusion": "The same universally quantified degree is used in the left and right statistics.",
+      "definitions": "The two Lean inequalities express the closed integer interval in the original post. Its positive lower bound makes the natural number domain exact.",
+      "dependencies": "Mathlib natural number order expresses the closed bounds, and the same degree sets the cardinality of subsets.",
+      "hypotheses": "A positive dimension is required first. The degree then satisfies both bounds for each admissible input pair.",
+      "nonvacuity": "Every positive dimension permits degree one. Two zero matrices at dimension one provide admissible inputs at that degree.",
+      "quantifiers": "The degree ranges over every natural number from one to the matrix dimension inclusive.",
+      "scope_and_credit": "The full degree interval is given directly below Malkoun’s first displayed inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree one the sum gives the trace statistic. In full degree the sole term is the product of the full list, which gives the determinant.",
+      "clause": "elementary-symmetric-definition",
+      "conclusion": "The two resulting real finite sums are the quantities on either side of the inequality.",
+      "definitions": "Each subset contributes the product of the real entries at its indices. Indexing the spectrum preserves repeated values as separate entries.",
+      "dependencies": "Mathlib finite sets provide the fixed-cardinality powerset and finite sums and products over the reals.",
+      "hypotheses": "The indexed list has the common matrix dimension. The same degree and definition apply to both spectra.",
+      "nonvacuity": "At every admitted degree there exists an index subset of that cardinality. At full degree the entire index set provides its term.",
+      "quantifiers": "At every admissible degree and for each of the two indexed spectra, the polynomial sums over all index subsets of the given cardinality.",
+      "scope_and_credit": "Malkoun names the usual elementary symmetric polynomial. The frozen manuscript spells out the indexed subset formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal input matrices give equality, and the trace and determinant cases are the two endpoint degrees.",
+      "clause": "inequality",
+      "conclusion": "The statistic for the sum of products is less than or equal to the statistic for the sum of squares, in the order displayed by Malkoun.",
+      "definitions": "Both sides evaluate the same elementary symmetric polynomial on the real Hermitian spectrum of their respective matrix expressions.",
+      "dependencies": "The frozen comparison uses Mathlib real order, indexed Hermitian eigenvalues and the finite subset formula for the statistic.",
+      "hypotheses": "The two positive semidefinite witnesses attach to the inputs, and the target constructs Hermiticity for each argument of the spectral statistic.",
+      "nonvacuity": "In dimension one the two zero matrices meet all hypotheses at degree one and give zero on each side.",
+      "quantifiers": "The weak inequality is required for every admissible dimension, all matrix pairs in that dimension and every degree in the source interval.",
+      "scope_and_credit": "Malkoun posed this inequality. The pinned Trureturing theorem proves the full first question. The subsequent paragraph asks a distinct promotion question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1ea46e93b07c944aa1789e28b16188cb2e74decf33513889072cda8eac7c1f62",
+  "repository": "lean4human/L4H-20261211-194149-2AA7-MalkounJordanElementarySymmetricInequality",
+  "reviewer_operation": "site-review-_qZ3OWX8oYBWjaAQ5SvzIkb2NplxQsQup1kD58GF1po",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived first displayed question and its surrounding paragraphs give the matrix inputs, both matrix expressions, the real eigenvalue multiset, the elementary symmetric statistic, the full degree range and the weak inequality. The frozen manuscript makes the subset formula and the input quadratic forms explicit. The following conditional paragraph is a separate question about a general promotion procedure.",
+  "source_digest": "68c45a951276ad5e6d256d57f7435aacf0774fa3252e70efb86bc147752505a9",
+  "target_id": "proposition"
+}
