@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer, and let $X$ and $Y$ be complex Hermitian positive semidefinite $n\\times n$ matrices.",
+      "id": "dimension-and-inputs",
+      "lean_fragment": "∀ (n : ℕ), 0 < n → ∀ (X Y : Matrix (Fin n) (Fin n) ℂ),\n    ∀ (hX : X.PosSemidef) (hY : Y.PosSemidef),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$X$ and $Y$ are Hermitian positive semidefinite, so $v^*Xv\\geq 0$ and $v^*Yv\\geq 0$ for every $v\\in\\mathbb{C}^n$.",
+      "id": "quadratic-form-conditions",
+      "lean_fragment": "∀ (hX : X.PosSemidef) (hY : Y.PosSemidef),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $L=XY+YX$ and $R=X^2+Y^2$. For a Hermitian matrix $A$, let $\\lambda(A)$ be its multiset of real eigenvalues, counted with algebraic multiplicity.",
+      "id": "matrix-expressions-and-spectra",
+      "lean_fragment": "let hL : (X * Y + Y * X).IsHermitian := by\n        simp only [Matrix.IsHermitian, Matrix.conjTranspose_add, Matrix.conjTranspose_mul,\n          hX.isHermitian.eq, hY.isHermitian.eq, add_comm]\n      let elementarySymmetric (t : Fin n → ℝ) : ℝ :=\n        ∑ S ∈ (Finset.univ : Finset (Fin n)).powersetCard k, ∏ i ∈ S, t i\n      elementarySymmetric hL.eigenvalues ≤\n        elementarySymmetric ((hX.isHermitian.pow 2).add (hY.isHermitian.pow 2)).eigenvalues",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such $n,X,Y$ and every integer $1\\leq k\\leq n$?",
+      "id": "degree-range",
+      "lean_fragment": "∀ (k : ℕ), 1 ≤ k → k ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On an indexed list $t_1,\\ldots,t_n$,\n\n$$e_k(t_1,\\ldots,t_n)=\\sum_{\\substack{S\\subseteq\\{1,\\ldots,n\\}\\\\ |S|=k}}\\ \\prod_{i\\in S}t_i.$$",
+      "id": "elementary-symmetric-definition",
+      "lean_fragment": "let elementarySymmetric (t : Fin n → ℝ) : ℝ :=\n        ∑ S ∈ (Finset.univ : Finset (Fin n)).powersetCard k, ∏ i ∈ S, t i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$e_k\\bigl(\\lambda(L)\\bigr)\\leq e_k\\bigl(\\lambda(R)\\bigr)$$",
+      "id": "inequality",
+      "lean_fragment": "elementarySymmetric hL.eigenvalues ≤\n        elementarySymmetric ((hX.isHermitian.pow 2).add (hY.isHermitian.pow 2)).eigenvalues",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cbb0d9cb9c30f405d71efc5f0c2437e80a053f1d",
+  "reading": {
+    "en": {
+      "contribution": "The statement compares every elementary symmetric degree from the trace to the determinant for complex Hermitian positive semidefinite inputs, including singular and noncommuting pairs.",
+      "credit": "Malkoun posed the question on MathOverflow in June 2026. The Trureturing formalization proves the full first question using Cauchy–Binet and a sum of principal minors.",
+      "motivation": "The scalar inequality comparing twice a product with the sum of two squares motivates comparing the sum of the two matrix products with the sum of squares through their real spectra.",
+      "statement": "Let $n$ be a positive integer, and let $X$ and $Y$ be complex Hermitian positive semidefinite $n\\times n$ matrices. Set $L=XY+YX$ and $R=X^2+Y^2$. For a Hermitian matrix $A$, let $\\lambda(A)$ be its multiset of real eigenvalues, counted with algebraic multiplicity. Write $e_k$ for the $k$th elementary symmetric polynomial. Is it true that\n\n$$e_k\\bigl(\\lambda(L)\\bigr)\\leq e_k\\bigl(\\lambda(R)\\bigr)$$\n\nfor every such $n,X,Y$ and every integer $1\\leq k\\leq n$?",
+      "title": "Malkoun’s elementary symmetric inequality for the Jordan product"
+    },
+    "zh": {
+      "contribution": "对复 Hermitian 半正定输入，题目从迹到行列式逐阶比较两个谱上的初等对称多项式，并涵盖奇异或不交换的矩阵对。",
+      "credit": "Malkoun 于 2026 年 6 月在 MathOverflow 提出此问。Trureturing 的形式化使用柯西–比内公式与主子式求和证明了完整的第一问。",
+      "motivation": "比较两数乘积的两倍与两数平方之和的标量不等式，启发了通过实特征值比较约当乘积和与矩阵平方和。",
+      "statement": "设 $n$ 为正整数，$X$ 和 $Y$ 为复 Hermitian 半正定 $n\\times n$ 矩阵。令 $L=XY+YX$，$R=X^2+Y^2$。对任意 Hermitian 矩阵 $A$，记 $\\lambda(A)$ 为它的实特征值多重集，每个特征值按代数重数计入。设 $e_k$ 为第 $k$ 个初等对称多项式。对上述任意 $n,X,Y$ 和任意整数 $1\\leq k\\leq n$，是否总有\n\n$$e_k\\bigl(\\lambda(L)\\bigr)\\leq e_k\\bigl(\\lambda(R)\\bigr)$$\n\n成立？",
+      "title": "Malkoun 的约当积初等对称多项式不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-194149-2AA7-MalkounJordanElementarySymmetricInequality",
+  "review_scope": {
+    "boundary_cases": "Degrees one and the matrix size are both included. Dimension one, singular inputs, repeated eigenvalues and noncommuting pairs are allowed. Equal inputs realize equality.",
+    "correspondence": {
+      "conclusion": "At each such degree the elementary symmetric polynomial on the spectrum of the sum of products is at most the same polynomial on the spectrum of the sum of squares.",
+      "correspondence": "The target quantifies matrices indexed by the same finite type, supplies the two positive semidefinite witnesses, constructs both Hermitian arguments and compares their indexed real spectra in the source order.",
+      "definitions": "The two expressions are the sum of the matrix products in each order and the sum of the squares. The real spectrum records algebraic multiplicities and the elementary symmetric polynomial uses index subsets of the specified size.",
+      "hypotheses": "The common matrix size is a positive integer. Both complex Hermitian inputs are positive semidefinite and the degree ranges from one to the common size inclusive.",
+      "reviewer": "site-review-_qZ3OWX8oYBWjaAQ5SvzIkb2NplxQsQup1kD58GF1po",
+      "scope": "The target formalizes the displayed first question. The next paragraph asks a separate conditional question about a general process of promotion and leaves the promotion rule unspecified.",
+      "source_statement": "The first displayed question of MathOverflow post 512579 by Malkoun asks for the weak elementary symmetric comparison between the sum of both matrix products and the sum of squares at every allowed degree."
+    },
+    "dependencies": "The target imports Mathlib for complex matrix order, Hermitian eigenvalues and finite subset operations. The separately pinned Trureturing proof uses Cauchy–Binet and principal minors.",
+    "domains": "Complex square matrices of every positive common size with real spectra for Hermitian expressions and an integer degree inside the stated closed interval.",
+    "nonvacuity": "Dimension one with two zero complex matrices and degree one gives an instance satisfying every source hypothesis.",
+    "preparer": "site-publication-cbb0d9cb9c30f405d71efc5f0c2437e80a053f1d",
+    "reviewer": "site-review-_qZ3OWX8oYBWjaAQ5SvzIkb2NplxQsQup1kD58GF1po",
+    "source_sha256": "68c45a951276ad5e6d256d57f7435aacf0774fa3252e70efb86bc147752505a9",
+    "target_digest": "835148fca2cd35ffdb65e82cdcb49a7e194787ca4dacd98c39fba377f3343730"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Malkoun"
+    ],
+    "locator": "First displayed question in the original MathOverflow post. MathOverflow 原帖中第一处单独陈列公式的提问。",
+    "path": "README.md",
+    "prior_credit": "Malkoun posed the question on MathOverflow. The Trureturing formalization proves the full inequality using Cauchy–Binet and a sum over principal minors. 题目由 Malkoun 在 MathOverflow 提出。Trureturing 的形式化通过柯西–比内公式与主子式之和证明了该不等式。",
+    "revision": "cbb0d9cb9c30f405d71efc5f0c2437e80a053f1d",
+    "sha256": "68c45a951276ad5e6d256d57f7435aacf0774fa3252e70efb86bc147752505a9"
+  },
+  "source_digest": "68c45a951276ad5e6d256d57f7435aacf0774fa3252e70efb86bc147752505a9",
+  "sources": {
+    "README.md": {
+      "sha256": "68c45a951276ad5e6d256d57f7435aacf0774fa3252e70efb86bc147752505a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n → ∀ (X Y : Matrix (Fin n) (Fin n) ℂ),\n    ∀ (hX : X.PosSemidef) (hY : Y.PosSemidef), ∀ (k : ℕ), 1 ≤ k → k ≤ n →\n      let hL : (X * Y + Y * X).IsHermitian := by\n        simp only [Matrix.IsHermitian, Matrix.conjTranspose_add, Matrix.conjTranspose_mul,\n          hX.isHermitian.eq, hY.isHermitian.eq, add_comm]\n      let elementarySymmetric (t : Fin n → ℝ) : ℝ :=\n        ∑ S ∈ (Finset.univ : Finset (Fin n)).powersetCard k, ∏ i ∈ S, t i\n      elementarySymmetric hL.eigenvalues ≤\n        elementarySymmetric ((hX.isHermitian.pow 2).add (hY.isHermitian.pow 2)).eigenvalues\n",
+    "state": "preparing",
+    "target_digest": "835148fca2cd35ffdb65e82cdcb49a7e194787ca4dacd98c39fba377f3343730"
+  },
+  "target_id": "proposition"
+}

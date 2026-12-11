@@ -24,6 +24,30 @@
           "value": "从迹到行列式逐阶比较两个 Hermitian 矩阵谱上的初等对称多项式，并涵盖奇异或不交换的输入矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "Degrees one and the matrix size are both included. Dimension one, singular inputs, repeated eigenvalues and noncommuting pairs are allowed. Equal inputs realize equality.",
+        "correspondence": {
+          "conclusion": "At each such degree the elementary symmetric polynomial on the spectrum of the sum of products is at most the same polynomial on the spectrum of the sum of squares.",
+          "correspondence": "The target quantifies matrices indexed by the same finite type, supplies the two positive semidefinite witnesses, constructs both Hermitian arguments and compares their indexed real spectra in the source order.",
+          "definitions": "The two expressions are the sum of the matrix products in each order and the sum of the squares. The real spectrum records algebraic multiplicities and the elementary symmetric polynomial uses index subsets of the specified size.",
+          "hypotheses": "The common matrix size is a positive integer. Both complex Hermitian inputs are positive semidefinite and the degree ranges from one to the common size inclusive.",
+          "reviewer": "site-review-_qZ3OWX8oYBWjaAQ5SvzIkb2NplxQsQup1kD58GF1po",
+          "scope": "The target formalizes the displayed first question. The next paragraph asks a separate conditional question about a general process of promotion and leaves the promotion rule unspecified.",
+          "source_statement": "The first displayed question of MathOverflow post 512579 by Malkoun asks for the weak elementary symmetric comparison between the sum of both matrix products and the sum of squares at every allowed degree."
+        },
+        "dependencies": "The target imports Mathlib for complex matrix order, Hermitian eigenvalues and finite subset operations. The separately pinned Trureturing proof uses Cauchy–Binet and principal minors.",
+        "domains": "Complex square matrices of every positive common size with real spectra for Hermitian expressions and an integer degree inside the stated closed interval.",
+        "evidence": {
+          "audit_sha256": "8ac88e34101f31d820fcda59d1b04e4caecd18e9340ed4aab0c078642a354516",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1ea46e93b07c944aa1789e28b16188cb2e74decf33513889072cda8eac7c1f62"
+        },
+        "nonvacuity": "Dimension one with two zero complex matrices and degree one gives an instance satisfying every source hypothesis.",
+        "preparer": "site-publication-cbb0d9cb9c30f405d71efc5f0c2437e80a053f1d",
+        "reviewer": "site-review-_qZ3OWX8oYBWjaAQ5SvzIkb2NplxQsQup1kD58GF1po",
+        "source_sha256": "68c45a951276ad5e6d256d57f7435aacf0774fa3252e70efb86bc147752505a9",
+        "target_digest": "835148fca2cd35ffdb65e82cdcb49a7e194787ca4dacd98c39fba377f3343730"
+      },
       "source": {
         "authors": [
           "Malkoun"
@@ -34,7 +58,7 @@
         "revision": "cbb0d9cb9c30f405d71efc5f0c2437e80a053f1d",
         "sha256": "68c45a951276ad5e6d256d57f7435aacf0774fa3252e70efb86bc147752505a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "835148fca2cd35ffdb65e82cdcb49a7e194787ca4dacd98c39fba377f3343730"
     }
   }
